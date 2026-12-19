@@ -82,6 +82,7 @@ Use this mode to retrospectively audit and correct pre-extracted CSV or Excel ta
 Switch to **Tab 2: 📊 Tabular Bias Auditor**:
 * Click **Browse CSV...** and select your tabular dataset.
 * *Sample Data:* Try the bundled benchmark at `sample_data/sample_dhaka_11_stations.csv`.
+* *Sample Data Reference:* See [`wpdb_spatial_engine/sample_data/README.md`](../wpdb_spatial_engine/sample_data/README.md) for the CRS, extent, pixel size and value definitions of every bundled sample file.
 
 ### Step 2: Auto-Map Columns
 The plugin auto-detects column names using heuristic pattern matching:
