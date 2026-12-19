@@ -86,7 +86,7 @@ A benchmark table for the Tabular Bias Auditor. It has 7 Buriganga stations (all
 
 ## Rasters
 
-Both rasters share the same grid, so they line up pixel for pixel.
+Both rasters are 168 x 168 pixel cutouts centered on Hazaribagh station (23.726392°N, 90.357232°E) on the Buriganga River, exported from Google Earth Engine. They share the same grid, so they line up pixel for pixel.
 
 | Property | Value |
 |---|---|
@@ -96,24 +96,24 @@ Both rasters share the same grid, so they line up pixel for pixel.
 | Pixel size | 0.0000898315° (10 m north–south, about 9.2 m east–west at this latitude) |
 | Extent (lon/lat) | 90.349677, 23.718847 to 90.364768, 23.733939 |
 | Ground footprint | about 1.54 km east–west by 1.68 km north–south, on the Buriganga River |
-| NoData value | 0 |
+| NoData value | 0 as declared (unintended; every pixel is valid, see #5) |
 
 ### `sample_water_mask_jrc.tif`
 
 | Value | Meaning | Pixels | Share |
 |---|---|---|---|
 | 1 | Water | 10,995 | 39.0% |
-| 0 | Not water (also the declared NoData value) | 17,229 | 61.0% |
+| 0 | Not water | 17,229 | 61.0% |
 
-The name and the plugin's Earth Engine workflow (`core/gee_script_generator.py`, which thresholds JRC Global Surface Water v1.4 occurrence at 50%) indicate this mask comes from JRC Global Surface Water.
+**Source:** JRC Global Surface Water v1.4 (`JRC/GSW1_4/GlobalSurfaceWater`, `occurrence` band, 1984–2021).
 
 ### `sample_landcover_dw.tif`
 
-Values follow the Google Dynamic World V1 `label` classes. The plugin's Earth Engine workflow uses a 2021–2023 modal composite at 10 m.
+**Source:** Google Dynamic World V1 (`GOOGLE/DYNAMICWORLD/V1`, `label` band), a modal composite of 2021-01-01 to 2023-12-31 at 10 m. Values follow the Dynamic World `label` classes.
 
 | Value | Class | Pixels | Share |
 |---|---|---|---|
-| 0 | Water (also the declared NoData value) | 7,792 | 27.6% |
+| 0 | Water | 7,792 | 27.6% |
 | 1 | Trees | 861 | 3.1% |
 | 2 | Grass | 0 | 0% |
 | 3 | Flooded vegetation | 66 | 0.2% |
@@ -123,7 +123,7 @@ Values follow the Google Dynamic World V1 `label` classes. The plugin's Earth En
 | 7 | Bare | 13 | 0.05% |
 | 8 | Snow and ice | 0 | 0% |
 
-**Note on NoData:** in both rasters, 0 is a real data value (not water in the JRC mask, water in the Dynamic World layer) and is also declared as NoData. Software that honors the NoData flag, including QGIS styling and `rasterio` masking, will treat those pixels as missing.
+**Note on NoData:** both files currently declare NoData = 0, but every pixel is real data: 0 means not water in the JRC mask and water in the Dynamic World layer. The NoData flag is unintended (an artifact of Google Earth Engine's default `uint8` GeoTIFF export) and is tracked in #5. Until it is fixed, software that honors the flag, including QGIS styling and `rasterio` masking, will treat those pixels as missing.
 
 ## Loading the samples in QGIS
 
